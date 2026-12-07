@@ -2,7 +2,9 @@
     import { Button, ConnectedButtons, Card, TextFieldMultiline, Divider } from "m3-svelte";
     import DarkModeToggle from "#lib/components/DarkModeToggle.svelte";
 
-    const API_URL = "http://127.0.0.1:8000"
+    // Relative URLs: the Vite dev server proxies /api requests to the backend
+    // (see vite.config.ts), so the app works both locally and in preview environments.
+    const API_URL = ""
 
     const TransliterationMode = {
         FilToBay: 0,
@@ -196,5 +198,17 @@
     }
     .text-m3-color {
         color: var(--m3c-primary);
+    }
+
+    /* Baybayin (Tagalog block U+1700-U+171F) font so transliteration output
+       renders on systems without a Tagalog-capable font installed. */
+    @font-face {
+        font-family: "Noto Sans Tagalog";
+        src: url("/fonts/NotoSansTagalog-Regular.ttf") format("truetype");
+        font-display: swap;
+    }
+
+    .field-wrapper :global(textarea) {
+        font-family: "Noto Sans Tagalog", "Google Sans Flex", sans-serif;
     }
 </style>
