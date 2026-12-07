@@ -7,6 +7,17 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     build: { cssTarget: "esnext" },
 
+	server: {
+		host: "0.0.0.0",
+		allowedHosts: true,
+		// Proxy API calls to the FastAPI backend so the browser only ever
+		// talks to this server (works in any deployment environment).
+		proxy: {
+			"/api": "http://127.0.0.1:8000",
+			"/health": "http://127.0.0.1:8000"
+		}
+	},
+
 	plugins: [
         tailwindcss(),
 		sveltekit({
